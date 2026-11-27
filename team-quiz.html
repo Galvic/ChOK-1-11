@@ -1,0 +1,802 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Командная викторина · Человек. Общество. Культура (9 класс)</title>
+<style>
+  :root{
+    --bg:#17120d; --bg-glow:#2a2016;
+    --parchment:#f6eed9; --parchment-deep:#efe3c6;
+    --ink:#2b2115; --ink-soft:#6b5b43;
+    --gold:#c9a227; --gold-deep:#a07f14;
+    --burgundy:#8a3033; --green:#2f7d4f; --green-bg:#e2efe2;
+    --red:#b0413e; --red-bg:#f6e3e0; --line:#d8c9a5;
+    --serif:Georgia,'Times New Roman',serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:var(--sans);
+    background:
+      radial-gradient(1100px 600px at 50% -10%, var(--bg-glow) 0%, transparent 60%),
+      radial-gradient(900px 500px at 85% 110%, #241a10 0%, transparent 55%),
+      var(--bg);
+    color:var(--parchment); min-height:100vh;
+    display:flex; flex-direction:column; align-items:center;
+    padding:24px 16px 40px;
+  }
+  main{width:100%;max-width:860px;flex:1}
+  [hidden]{display:none !important}
+  .card{
+    background:linear-gradient(160deg,var(--parchment) 0%,var(--parchment-deep) 100%);
+    color:var(--ink); border-radius:18px; border:1px solid #e8dcbf;
+    box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.6);
+    padding:28px 30px; animation:rise .4s ease both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .btn{font-family:var(--sans);font-size:16px;font-weight:700;border:none;border-radius:12px;padding:14px 26px;cursor:pointer;transition:transform .12s ease, box-shadow .12s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-gold{background:linear-gradient(180deg,#e3bd45,var(--gold) 55%,var(--gold-deep));color:#241a05;box-shadow:0 6px 18px rgba(201,162,39,.35), inset 0 1px 0 rgba(255,255,255,.5)}
+  .btn-gold:hover{box-shadow:0 8px 24px rgba(201,162,39,.5)}
+  .btn-ghost{background:transparent;color:var(--ink-soft);border:1.5px solid var(--line)}
+  .btn-ghost:hover{background:rgba(0,0,0,.05)}
+  .kicker{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;text-align:center}
+  .hero{text-align:center;margin-bottom:22px}
+  .hero h1{font-family:var(--serif);font-size:clamp(28px,5.5vw,42px);margin:10px 0 8px}
+  .hero p{color:#c9b98f;font-size:15px;line-height:1.55;max-width:620px;margin:0 auto}
+  .label{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--burgundy);margin-bottom:10px}
+  footer{margin-top:26px;font-size:12.5px;color:#8d7c5e;text-align:center;line-height:1.55;max-width:640px}
+  .exit-link{background:none;border:none;color:#8d7c5e;font-size:13px;cursor:pointer;text-decoration:underline dotted;padding:6px}
+  .exit-link:hover{color:#c9b98f}
+
+  /* ---------- setup ---------- */
+  .setup-block{margin-bottom:22px}
+  .stepper{display:flex;align-items:center;gap:14px}
+  .stepper button{width:42px;height:42px;border-radius:11px;border:1.5px solid var(--line);background:#fbf5e6;font-size:22px;font-weight:800;color:var(--ink);cursor:pointer}
+  .stepper button:hover{border-color:var(--gold-deep)}
+  .stepper .num{font-family:var(--serif);font-size:30px;font-weight:700;min-width:36px;text-align:center}
+  .team-inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .team-input{display:flex;align-items:center;gap:10px;background:#fbf5e6;border:1.5px solid var(--line);border-radius:11px;padding:8px 12px}
+  .team-input .swatch{width:16px;height:16px;border-radius:5px;flex:0 0 auto}
+  .team-input input{border:none;background:transparent;font-family:var(--sans);font-size:15px;font-weight:600;color:var(--ink);width:100%;outline:none}
+  .mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .mode-card{position:relative;text-align:left;background:rgba(0,0,0,.04);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;font-family:var(--sans);color:var(--ink);transition:border-color .15s, background .15s}
+  .mode-card:hover{background:rgba(201,162,39,.08)}
+  .mode-card.selected{border-color:var(--gold-deep);background:rgba(201,162,39,.14);box-shadow:0 0 0 1px var(--gold-deep)}
+  .mode-card b{display:block;font-size:15.5px;margin-bottom:4px}
+  .mode-card small{color:var(--ink-soft);font-size:12.5px;line-height:1.45;display:block}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{border:1.5px solid var(--line);background:#fbf5e6;border-radius:10px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--ink-soft);cursor:pointer;font-family:var(--sans)}
+  .seg button.selected{border-color:var(--gold-deep);background:rgba(201,162,39,.16);color:var(--ink)}
+  .check-row{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);cursor:pointer;user-select:none}
+  .check-row input{accent-color:var(--gold-deep);width:17px;height:17px}
+  .start-row{display:flex;justify-content:center;margin-top:6px}
+  .start-row .btn{font-size:17px;padding:16px 46px}
+
+  /* ---------- game ---------- */
+  .game-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+  .chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:#e8d9ac;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.4);padding:7px 14px;border-radius:999px}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .q-counter{font-size:14px;color:#c9b98f}
+  .timer-pill{font-size:14px;font-weight:800;color:#e8d9ac;min-width:64px;text-align:right}
+  .timer-pill.hot{color:#e77;animation:blink 1s infinite}
+  @keyframes blink{50%{opacity:.5}}
+  .timer-track{height:6px;border-radius:99px;background:rgba(246,238,217,.14);overflow:hidden;margin-bottom:14px}
+  .timer-track .fill{height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold-deep),#e3bd45);transition:width .95s linear}
+  .timer-track .fill.hot{background:linear-gradient(90deg,#a33,#e77)}
+  .scoreboard{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .team-chip{flex:1 1 120px;display:flex;align-items:center;justify-content:space-between;gap:8px;background:rgba(0,0,0,.35);border:1.5px solid;border-radius:12px;padding:9px 13px;transition:box-shadow .2s, transform .2s}
+  .team-chip .tname{font-size:13.5px;font-weight:700;color:var(--parchment);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .team-chip .tscore{font-family:var(--serif);font-size:19px;font-weight:700}
+  .team-chip.active{box-shadow:0 0 0 2px currentColor, 0 0 18px currentColor;transform:translateY(-2px)}
+  .team-chip.flash{animation:pop .5s ease}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.09)}100%{transform:scale(1)}}
+  .turn-banner{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:12px;color:var(--parchment)}
+  .turn-banner .swatch{width:14px;height:14px;border-radius:4px}
+  .q-topic{font-size:12.5px;color:var(--ink-soft);margin-bottom:8px}
+  .q-text{font-family:var(--serif);font-size:clamp(20px,3.6vw,27px);line-height:1.4;margin-bottom:20px}
+  .answers{display:grid;gap:10px}
+  .answer{display:flex;align-items:center;gap:14px;text-align:left;width:100%;font-family:var(--sans);font-size:15.5px;line-height:1.4;color:var(--ink);background:#fbf5e6;border:1.5px solid var(--line);border-radius:12px;padding:13px 16px;cursor:pointer;transition:border-color .15s, background .15s, transform .12s, opacity .2s}
+  .answer:hover:not(:disabled){border-color:var(--gold-deep);background:#fdf3d9;transform:translateX(3px)}
+  .answer:disabled{cursor:default}
+  .answer .letter{flex:0 0 auto;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:var(--parchment-deep);border:1px solid var(--line);color:var(--ink-soft)}
+  .answer .mark{margin-left:auto;font-weight:800;font-size:17px}
+  .answer.correct{background:var(--green-bg);border-color:var(--green);animation:pop .3s ease}
+  .answer.correct .letter{background:var(--green);border-color:var(--green);color:#fff}
+  .answer.correct .mark{color:var(--green)}
+  .answer.wrong{background:var(--red-bg);border-color:var(--red);animation:shake .35s ease}
+  .answer.wrong .letter{background:var(--red);border-color:var(--red);color:#fff}
+  .answer.wrong .mark{color:var(--red)}
+  .answer.dim{opacity:.55}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}60%{transform:translateX(4px)}}
+  .host-answer{border-left:4px solid var(--green);background:var(--green-bg);border-radius:0 12px 12px 0;padding:14px 16px;font-size:16px;line-height:1.5;margin-bottom:14px;animation:rise .3s ease both}
+  .host-answer b{color:var(--green)}
+  .explain{margin-top:16px;border-left:4px solid var(--gold);background:rgba(201,162,39,.12);border-radius:0 12px 12px 0;padding:12px 16px;font-size:14px;line-height:1.55;color:#4c3f2b;animation:rise .3s ease both}
+  .award{margin-top:16px}
+  .award .label{margin-bottom:8px}
+  .award-grid{display:flex;gap:8px;flex-wrap:wrap}
+  .award-btn{border:2px solid;border-radius:11px;background:#fbf5e6;padding:11px 16px;font-family:var(--sans);font-size:14.5px;font-weight:800;cursor:pointer;transition:transform .12s}
+  .award-btn:hover{transform:translateY(-2px)}
+  .award-none{border:1.5px solid var(--line);border-radius:11px;background:transparent;padding:11px 16px;font-size:14px;font-weight:600;color:var(--ink-soft);cursor:pointer;font-family:var(--sans)}
+  .game-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:12px}
+  .verdict-line{font-weight:800;font-size:15px}
+  .verdict-line.ok{color:var(--green)}
+  .verdict-line.no{color:var(--red)}
+  .verdict-line.neutral{color:var(--ink-soft)}
+
+  /* ---------- round break & final ---------- */
+  .center{text-align:center}
+  .big-title{font-family:var(--serif);font-size:clamp(24px,5vw,34px);margin-bottom:6px}
+  .sub{color:var(--ink-soft);font-size:14.5px;line-height:1.5}
+  .standings{margin:20px auto;max-width:520px;display:grid;gap:9px}
+  .standing{display:flex;align-items:center;gap:12px;background:#fbf5e6;border:1.5px solid var(--line);border-radius:12px;padding:11px 16px}
+  .standing .place{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--ink-soft);min-width:26px}
+  .standing .swatch{width:14px;height:14px;border-radius:4px}
+  .standing .sname{font-weight:700;font-size:15px;flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .standing .sscore{font-family:var(--serif);font-size:20px;font-weight:700}
+  .standing.first{border-color:var(--gold-deep);background:rgba(201,162,39,.14)}
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:24px auto 8px;max-width:480px}
+  .podium .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .podium .pname{font-size:13.5px;font-weight:800;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .podium .pscore{font-family:var(--serif);font-size:18px;font-weight:700}
+  .podium .block{width:100%;border-radius:10px 10px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:10px;color:#fff;font-weight:800;font-size:20px;animation:grow .8s ease both}
+  @keyframes grow{from{transform:scaleY(0);transform-origin:bottom}to{transform:scaleY(1);transform-origin:bottom}}
+  .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .confetti-box{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+  .confetti{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.7}}
+
+  @media (max-width:600px){
+    body{padding:16px 10px 30px}
+    .card{padding:20px 16px}
+    .team-inputs,.mode-cards{grid-template-columns:1fr}
+    .team-chip{flex:1 1 45%}
+    .actions .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+<div id="site-nav" style="background:#17120d;padding:9px 16px;font:600 13px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;text-align:left;width:100%;position:fixed;top:0;left:0;z-index:60;border-bottom:1px solid #2a2016">
+  <a href="index.html" style="color:#e8d9ac;text-decoration:none">&#8592; На главную &middot; все викторины</a>
+</div>
+<div style="height:26px"></div>
+<main id="app">
+
+  <!-- ================= SETUP ================= -->
+  <section id="screen-setup">
+    <div class="hero">
+      <div class="kicker">Обществоведение · 9 класс · Раздел 1</div>
+      <h1>Командная викторина</h1>
+      <p>«Человек. Общество. Культура» — темы 1–11. Три раунда, 36 вопросов, цена растёт: 10 → 20 → 30 очков. Побеждает команда с наибольшей суммой!</p>
+    </div>
+    <div class="card">
+      <div class="setup-block">
+        <div class="label">Команды</div>
+        <div class="stepper">
+          <button id="teams-minus" aria-label="меньше команд">−</button>
+          <span class="num" id="teams-num">3</span>
+          <button id="teams-plus" aria-label="больше команд">+</button>
+          <span style="font-size:13.5px;color:var(--ink-soft)">от 2 до 6 · названия можно изменить</span>
+        </div>
+        <div class="team-inputs" id="team-inputs"></div>
+      </div>
+
+      <div class="setup-block">
+        <div class="label">Режим игры</div>
+        <div class="mode-cards">
+          <button class="mode-card selected" data-mode="turn">
+            <b>🎯 По очереди</b>
+            <small>Команды по кругу отвечают на экране, выбирая из 4 вариантов. Верно — очки команде, ошибка — ход переходит дальше.</small>
+          </button>
+          <button class="mode-card" data-mode="host">
+            <b>🎤 Ведущий</b>
+            <small>Для класса с проектором: вопрос без вариантов, команды отвечают устно. Ведущий открывает ответ и начисляет очки той команде, что ответила.</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="setup-block">
+        <div class="label">Таймер на вопрос</div>
+        <div class="seg" id="timer-seg">
+          <button data-t="0">Без таймера</button>
+          <button data-t="30" class="selected">30 секунд</button>
+          <button data-t="60">60 секунд</button>
+        </div>
+      </div>
+
+      <div class="setup-block">
+        <label class="check-row"><input type="checkbox" id="opt-shuffle" checked> Перемешивать вопросы внутри раундов</label>
+      </div>
+
+      <div class="start-row"><button class="btn btn-gold" id="btn-start">Начать игру 🏆</button></div>
+    </div>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="screen-game" hidden>
+    <div class="game-top">
+      <span class="chip"><span class="dot"></span><span id="round-label">Раунд 1 · Разминка · цена 10</span></span>
+      <span class="q-counter" id="q-counter">Вопрос 1 / 36</span>
+      <span class="timer-pill" id="timer-pill" hidden>⏱ 30</span>
+    </div>
+    <div class="timer-track" id="timer-track" hidden><div class="fill" id="timer-fill"></div></div>
+    <div class="scoreboard" id="scoreboard"></div>
+    <div class="turn-banner" id="turn-banner" hidden><span class="swatch"></span><span id="turn-text"></span></div>
+
+    <div class="card" id="question-card">
+      <div class="q-topic" id="q-topic"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="answers" id="answers"></div>
+      <div id="host-controls">
+        <button class="btn btn-gold" id="btn-reveal" style="width:100%">Показать ответ</button>
+      </div>
+      <div class="host-answer" id="host-answer" hidden></div>
+      <div class="award" id="award" hidden>
+        <div class="label">Кто ответил верно? Начислить очки:</div>
+        <div class="award-grid" id="award-grid"></div>
+      </div>
+      <div class="explain" id="explain" hidden></div>
+      <div class="game-bottom">
+        <span class="verdict-line" id="verdict-line"></span>
+        <button class="btn btn-gold" id="btn-next" hidden>Далее →</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:12px">
+      <button class="exit-link" id="btn-exit">Завершить игру</button>
+    </div>
+  </section>
+
+  <!-- ================= ROUND BREAK ================= -->
+  <section id="screen-break" hidden>
+    <div class="card center">
+      <div class="kicker" style="color:var(--gold-deep)" id="break-kicker">Раунд 1 завершён</div>
+      <div class="big-title" id="break-title">Промежуточные итоги</div>
+      <div class="sub" id="break-sub"></div>
+      <div class="standings" id="break-standings"></div>
+      <div class="actions"><button class="btn btn-gold" id="btn-next-round">Начать раунд 2 →</button></div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL ================= -->
+  <section id="screen-final" hidden>
+    <div class="card center">
+      <div style="font-size:44px">🏆</div>
+      <div class="big-title" id="final-title"></div>
+      <div class="sub" id="final-sub"></div>
+      <div class="podium" id="podium"></div>
+      <div class="standings" id="final-standings"></div>
+      <div class="actions">
+        <button class="btn btn-gold" id="btn-rematch">Реванш 🔁</button>
+        <button class="btn btn-ghost" id="btn-new">Новая игра</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>
+  По материалам раздела 1 «Человек. Общество. Культура» (обществоведение, 9 класс), темы 1–11.<br>
+  Режим «Ведущий» удобно показывать на проекторе: команды отвечают устно, очки начисляет ведущий.
+</footer>
+
+<script>
+"use strict";
+/* ============ ВОПРОСЫ: 36 (по 12 на раунд) ============
+   r — раунд (1 лёгкий / 2 средний / 3 сложный), t — тема,
+   a — варианты (первый всегда верный, перемешиваются), e — пояснение */
+const DATA = [
+/* ---- Раунд 1 · Разминка (10 очков) ---- */
+{r:1,t:"Тема 1 · Уникальность человека",q:"Как называется отдельно взятый человек как носитель биологических свойств и качеств?",
+ a:["Индивид","Личность","Индивидуальность","Гражданин"],
+ e:"Индивид — биологическая отдельность; личность — социально и духовно сформированный человек; индивидуальность — его неповторимость."},
+{r:1,t:"Тема 1 · Уникальность человека",q:"Как называется процесс приобретения человеком навыков, необходимых для полноценной жизни в обществе?",
+ a:["Социализация","Адаптация","Самовоспитание","Самоактуализация"],
+ e:"Источники социализации: семья, школа, друзья, значимые люди, Интернет, искусство и литература. Путь: индивид → социализация → личность."},
+{r:1,t:"Тема 2 · Темперамент и характер",q:"Что из перечисленного является врождённым и практически неизменным?",
+ a:["Темперамент","Характер","Убеждения","Мировоззрение"],
+ e:"Темперамент — свойства нервной системы, биологический фундамент личности. Характер, напротив, формируется и меняется в течение жизни."},
+{r:1,t:"Тема 2 · Темперамент и характер",q:"Как называется тип человека, чьи интересы обращены на внешний мир: активность, общительность, стремление к признанию?",
+ a:["Экстраверт","Интроверт","Флегматик","Альтруист"],
+ e:"Концепцию экстраверсии и интроверсии создал швейцарский психолог Карл Юнг. Интроверт сосредоточен на внутреннем мире мыслей и переживаний."},
+{r:1,t:"Тема 3 · Эмоции, чувства, воля",q:"Как называется мощная кратковременная эмоциональная реакция?",
+ a:["Аффект","Настроение","Стресс","Чувство"],
+ e:"По интенсивности: аффект (максимум) → базовая эмоция → настроение (длительный, менее интенсивный фон)."},
+{r:1,t:"Тема 3 · Эмоции, чувства, воля",q:"Что такое воля?",
+ a:["Сознательное регулирование своего поведения и преодоление трудностей ради цели","Врождённое свойство нервной системы","Длительный эмоциональный фон","Побуждение к действию"],
+ e:"Волевые качества: выдержка, самообладание, целеустремлённость, инициативность, последовательность. Воля неотделима от самовоспитания."},
+{r:1,t:"Тема 4 · Направленность личности",q:"Совокупность взглядов, оценочных суждений и образных представлений о мире, обществе, человеке и его предназначении — это…",
+ a:["Мировоззрение","Самосознание","Я-концепция","Менталитет"],
+ e:"Стороны мировоззрения: мироощущение и мировосприятие (эмоциональные) и миропонимание (интеллектуальное)."},
+{r:1,t:"Тема 6 · Деятельность",q:"Как называется элемент деятельности, отвечающий на вопрос «Почему? Ради чего?» — побуждение к осознанным активным действиям?",
+ a:["Мотив","Цель","Средство","Результат"],
+ e:"Структура деятельности: мотив → цель → средства → действия → результат. Осознанная потребность становится основой мотива."},
+{r:1,t:"Тема 7 · Культура",q:"Как называются искусственно созданные человеком предметы и явления, обладающие знаковым, символическим содержанием?",
+ a:["Артефакты","Архетипы","Символы","Коды"],
+ e:"Артефакты — результаты человеческой деятельности. Архетипы же — устойчивые культурные образы (например, герой-спаситель)."},
+{r:1,t:"Тема 8 · Формы культуры",q:"Какая форма культуры анонимна, создаётся народом и опирается на традицию?",
+ a:["Народная","Массовая","Элитарная","Национальная"],
+ e:"Народная культура коллективна, обычно бесписьменна и передаётся из поколения в поколение: сказки, песни, обряды… и даже мемы!"},
+{r:1,t:"Тема 9 · Медиакультура",q:"Как называется ложная информация?",
+ a:["Фейк","Месседж","Медиатекст","Архетип"],
+ e:"В соцсетях нет проверки достоверности, как в печатных изданиях, поэтому правда и фейки оказываются рядом. Главная задача XXI века — фильтровать информацию."},
+{r:1,t:"Тема 10 · Субкультура",q:"Система норм и ценностей, отличающих отдельную группу людей от большинства общества, — это…",
+ a:["Субкультура","Контркультура","Доминирующая культура","Массовая культура"],
+ e:"Субкультуры — «малые культурные миры» внутри культуры. Контркультура — особый вид субкультуры, принципиально противостоящий доминирующей культуре."},
+
+/* ---- Раунд 2 · Основной (20 очков) ---- */
+{r:2,t:"Тема 1 · Уникальность человека",q:"Какая психическая функция является высшей у мозга человека?",
+ a:["Мышление","Память","Внимание","Воображение"],
+ e:"Результаты мышления становятся доступны другим через устную и письменную речь: мысль → слово → действие → результат."},
+{r:2,t:"Тема 2 · Темперамент и характер",q:"Кто научно объяснил происхождение типов темперамента через свойства нервной системы?",
+ a:["И. П. Павлов","Гиппократ","Клавдий Гален","Карл Юнг"],
+ e:"Гиппократ связывал темперамент с «жидкостями» организма, Гален дал названия типов, а Павлов объяснил их через силу, уравновешенность и подвижность нервных процессов."},
+{r:2,t:"Тема 2 · Способности",q:"Анатомические и физиологические особенности нервной системы, составляющие биологическую основу способностей, — это…",
+ a:["Задатки","Талант","Одарённость","Гениальность"],
+ e:"Путь развития: задатки → обучение и воспитание → волевые усилия → способности → талант → гениальность. Без личных усилий задатки не развиваются."},
+{r:2,t:"Тема 3 · Эмоции",q:"Какая эмоция предупреждает человека об опасности?",
+ a:["Страх","Гнев","Стыд","Удивление"],
+ e:"Гнев возникает при препятствии на пути к цели, стыд — при несоответствии поступков нормам, удивление — реакция на внезапную новизну. У эмоций есть защитная функция."},
+{r:2,t:"Тема 4 · Смысл жизни",q:"Что Виктор Франкл считал основной движущей силой человека?",
+ a:["Борьбу за смысл жизни","Стремление к удовольствию","Борьбу за власть","Накопление богатства"],
+ e:"Смысл уникален для каждой личности. Три пути его нахождения: через творения (что даёшь миру), переживания (что берёшь) и отношение к неустранимым страданиям."},
+{r:2,t:"Тема 5 · Самооценка",q:"Как выглядит формула самооценки?",
+ a:["Успех ÷ уровень притязаний","Успех × уровень притязаний","Уровень притязаний ÷ успех","Успех + уровень притязаний"],
+ e:"Самооценка повышается при росте фактического успеха либо при снижении уровня притязаний — того, чего человек стремится достичь."},
+{r:2,t:"Тема 5 · Я-концепция",q:"Что такое «Я-идеальное»?",
+ a:["То, каким человек хотел бы быть","То, каким человек был в детстве","То, каким человека считают окружающие","То, каким человек себя показывает другим"],
+ e:"Я-образы многочисленны: Я-реальное, Я-настоящее, Я-прошлое, Я-ожидаемое, Я-воображаемое. Их несогласованность может вызывать переживания."},
+{r:2,t:"Тема 6 · Потребности",q:"Какая потребность находится на вершине иерархии потребностей?",
+ a:["Самоактуализация","Признание","Безопасность","Социальные связи"],
+ e:"Снизу вверх: физиологические → безопасность → социальные связи → признание → самоактуализация (максимальное развитие и реализация способностей)."},
+{r:2,t:"Тема 7 · Подходы к культуре",q:"Какой подход относит к культуре всё искусственно созданное и освоенное человеком?",
+ a:["Антропологический","Ценностный","Религиозный","Научный"],
+ e:"Ценностный подход, наоборот, признаёт культурой лишь лучшие творения духа — насилие и войны исключаются как «некультура»."},
+{r:2,t:"Тема 8 · Массовая культура",q:"По каким показателям оценивается продукт массовой культуры?",
+ a:["Тираж, число потребителей, прибыль","Глубина смыслов","Признание узкого круга критиков","Верность многовековой традиции"],
+ e:"Массовая культура коммерчна и стандартизирована, использует простую форму и архетипы. В полном смысле она сформировалась в XX веке."},
+{r:2,t:"Тема 9 · Медиакультура",q:"Как называется главная идея, посыл, заложенный создателями медиатекста?",
+ a:["Месседж","Медиатекст","Фейк","Культурный код"],
+ e:"Медиа — средства и способы передачи; медиатекст — конкретное сообщение; месседж — его главная идея."},
+{r:2,t:"Тема 11 · Диалог культур",q:"Как называется неприязненное и даже враждебное отношение к представителям иных культур?",
+ a:["Ксенофобия","Этноцентризм","Унификация","Вестернизация"],
+ e:"Этноцентризм — восприятие мира через нормы своей группы и её «образцовость»; ксенофобия — уже враждебность. Преодолеть их негативные последствия помогает диалог культур."},
+
+/* ---- Раунд 3 · Финал (30 очков) ---- */
+{r:3,t:"Тема 2 · Темперамент",q:"Кто более двух тысяч лет назад предложил названия четырёх типов темперамента?",
+ a:["Клавдий Гален","Гиппократ","И. П. Павлов","Карл Юнг"],
+ e:"Гиппократ связал темперамент с преобладанием «жидкостей», а названия — сангвиник, флегматик, холерик, меланхолик — предложил Клавдий Гален."},
+{r:3,t:"Тема 3 · Эмоции и состояния",q:"Чем настроение отличается от эмоции?",
+ a:["Оно длится дольше и сохраняется, даже когда вызвавший его объект уже не в зоне внимания","Оно всегда сильнее эмоции","Оно возникает только по отношению к людям","Оно врождённое, а эмоции приобретаются"],
+ e:"Настроение — эмоциональный фон, может сохраняться до нескольких недель и зависит от самочувствия и здоровья. Аффект — противоположность: мощный и кратковременный."},
+{r:3,t:"Тема 4 · Мировоззрение",q:"Какая сторона мировоззрения является познавательно-интеллектуальной и включает знания, убеждения и ценности?",
+ a:["Миропонимание","Мироощущение","Мировосприятие","Миролюбие"],
+ e:"Мироощущение и мировосприятие — эмоционально-психологическая сторона, создающая образную картину реальности. Миропонимание — осмысление и объяснение действительности."},
+{r:3,t:"Тема 5 · Самопознание",q:"Что сопоставляет метод «Окно Джохари»?",
+ a:["Представление человека о себе и то, что знают о нём окружающие","Успех и уровень притязаний","Я-реальное и Я-идеальное","Темперамент и характер"],
+ e:"Метод назван по именам американских психологов Джозефа Лифта и Харрингтона Инхама. Другие способы самопознания: самонаблюдение, самоанализ, сравнение, самоотчёт."},
+{r:3,t:"Тема 5 · Самооценка",q:"В чём проявляется эффект «выученной беспомощности»?",
+ a:["Человек перестаёт предпринимать попытки, убедившись, что не может повлиять на ситуацию","Человек постоянно завышает свои возможности","Человек стремится всё делать без чужой помощи","Человек боится только незнакомых задач"],
+ e:"Преодоление: опора на собственный положительный опыт, опыт успешных людей, поддержка окружающих и снижение стресса — спокойствие повышает вероятность успеха."},
+{r:3,t:"Тема 6 · Поступок",q:"Что отличает поступок от других актов деятельности?",
+ a:["Это самостоятельный выбор, определяемый ценностными ориентирами личности","Он всегда совершается по принуждению","Он не связан с личностью человека","Он всегда приносит материальную выгоду"],
+ e:"Поступок — личностно значимый, самостоятельный и законченный акт деятельности. Именно по поступку можно судить о личности."},
+{r:3,t:"Тема 7 · Культура",q:"Как называются оригинальные вещи предыдущего поколения — в отличие от стилизации новых вещей под старину?",
+ a:["Винтаж","Ретро","Эклектика","Модерн"],
+ e:"Ретро — стилизация современных вещей под предметы прошлого; винтаж — подлинные вещи предыдущего поколения. Эклектика — смешение разных художественных стилей."},
+{r:3,t:"Тема 8 · Элитарная культура",q:"Что из перечисленного относится к элитарной культуре?",
+ a:["Арт-хаусное кино","Поп-музыка","Комиксы","Народные частушки"],
+ e:"Элитарная культура: опера, балет, сложные романы, абстракционизм, кубизм, сюрреализм. Требует подготовки к восприятию и рассчитана на узкий круг ценителей."},
+{r:3,t:"Тема 10 · Контркультура",q:"Кто стал наиболее ярким выразителем контркультурных идей 1960-х годов?",
+ a:["Хиппи","Панки","Готы","Исторические реконструкторы"],
+ e:"Хиппи протестовали против буржуазной морали, пропагандировали природную чистоту, любовь и мир. Их символика быстро коммерциализировалась: джинсы стали мировой модой."},
+{r:3,t:"Тема 11 · Глобализация",q:"Как называется навязывание западной, прежде всего англо-американской, культуры в качестве образца для других?",
+ a:["Вестернизация","Унификация","Глобализация","Интеграция"],
+ e:"Унификация — стандартизация и единообразие мировой культуры; глобализация — экономическое, политическое и культурное сближение стран и народов."},
+{r:3,t:"Тема 9 · Медиа",q:"Кто написал книгу «Понимание медиа: внешние расширения человека» (1964)?",
+ a:["Маршалл Маклюэн","Хосе Ортега-и-Гассет","Виктор Франкл","Карл Юнг"],
+ e:"Канадский исследователь Маклюэн одним из первых применил термин media. А Ортега-и-Гассет в 1930 г. охарактеризовал «массового человека» как потребителя культуры."},
+{r:3,t:"Тема 11 · Национальная культура",q:"Чем национальная культура отличается от народной?",
+ a:["Письменным характером, литературным языком и связью с нацией и государством","Анонимностью авторов","Отсутствием письменности","Передачей только устным путём"],
+ e:"Народная культура анонимна и обычно бесписьменна. Национальная создаётся наиболее образованной частью общества, опирается на литературный язык и закрепляет национальное самосознание."}
+];
+
+const ROUNDS = [
+  {name:"Разминка", value:10},
+  {name:"Основной раунд", value:20},
+  {name:"Финал", value:30}
+];
+const TEAM_COLORS = ["#d05a52","#5b8fd6","#4fae7e","#d9a441","#a678cf","#45b8c4"];
+const TEAM_DEFAULTS = ["Знатоки","Эрудиты","Мудрецы","Мыслители","Гении","Умники"];
+const LETTERS = ["А","Б","В","Г"];
+const TOPICS_HINT = "Темы 1–11 · Человек. Общество. Культура";
+
+/* ================= утилиты ================= */
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function showScreen(name){
+  ["setup","game","break","final"].forEach(s=>{ $("screen-"+s).hidden = (s!==name); });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ================= состояние ================= */
+let teamCount = 3;
+let mode = "turn";
+let timerSec = 30;
+let state = null;
+let timerId = null;
+
+/* ================= настройка ================= */
+function renderTeamInputs(){
+  $("teams-num").textContent = teamCount;
+  const box = $("team-inputs");
+  const old = Array.from(box.querySelectorAll("input")).map(i=>i.value);
+  box.innerHTML = "";
+  for(let i=0;i<teamCount;i++){
+    const div = document.createElement("div");
+    div.className = "team-input";
+    div.innerHTML = `<span class="swatch" style="background:${TEAM_COLORS[i]}"></span>
+      <input maxlength="20" value="${esc(old[i] || TEAM_DEFAULTS[i])}" aria-label="Название команды ${i+1}">`;
+    box.appendChild(div);
+  }
+}
+$("teams-minus").addEventListener("click", ()=>{ if(teamCount>2){ teamCount--; renderTeamInputs(); } });
+$("teams-plus").addEventListener("click", ()=>{ if(teamCount<6){ teamCount++; renderTeamInputs(); } });
+document.querySelectorAll(".mode-card").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll(".mode-card").forEach(x=>x.classList.remove("selected"));
+    b.classList.add("selected");
+    mode = b.dataset.mode;
+  });
+});
+document.querySelectorAll("#timer-seg button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll("#timer-seg button").forEach(x=>x.classList.remove("selected"));
+    b.classList.add("selected");
+    timerSec = Number(b.dataset.t);
+  });
+});
+renderTeamInputs();
+
+/* ================= запуск игры ================= */
+function buildRun(){
+  const doShuffle = $("opt-shuffle").checked;
+  const run = [];
+  for(let r=1;r<=3;r++){
+    let qs = DATA.filter(d=>d.r===r);
+    if(doShuffle) qs = shuffle(qs);
+    qs.forEach(d=>{
+      let opts = d.a.map((t,i)=>({t, ok:i===0}));
+      if(doShuffle) opts = shuffle(opts);
+      run.push({r:d.r, t:d.t, q:d.q, e:d.e, opts});
+    });
+  }
+  return run;
+}
+function startGame(){
+  const names = Array.from($("team-inputs").querySelectorAll("input")).map((inp,i)=> inp.value.trim() || TEAM_DEFAULTS[i]);
+  state = {
+    teams: names.map((n,i)=>({name:n, color:TEAM_COLORS[i], score:0})),
+    mode, timerSec,
+    run: buildRun(),
+    idx: 0, turn: 0, phase: "question"
+  };
+  showScreen("game");
+  renderQuestion();
+}
+$("btn-start").addEventListener("click", startGame);
+
+/* ================= табло ================= */
+function renderScoreboard(){
+  const box = $("scoreboard");
+  box.innerHTML = "";
+  state.teams.forEach((t,i)=>{
+    const div = document.createElement("div");
+    div.className = "team-chip";
+    div.id = "chip-"+i;
+    div.style.borderColor = t.color;
+    div.style.color = t.color;
+    if(state.mode==="turn" && state.phase==="question" && i === state.turn % state.teams.length) div.classList.add("active");
+    div.innerHTML = `<span class="tname">${esc(t.name)}</span><span class="tscore">${t.score}</span>`;
+    box.appendChild(div);
+  });
+}
+function flashChip(i){
+  const chip = $("chip-"+i);
+  if(!chip) return;
+  chip.classList.remove("flash"); void chip.offsetWidth; chip.classList.add("flash");
+}
+
+/* ================= таймер ================= */
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId=null; } }
+function startTimer(){
+  stopTimer();
+  const pill = $("timer-pill"), track = $("timer-track"), fill = $("timer-fill");
+  if(!state.timerSec){ pill.hidden = true; track.hidden = true; return; }
+  pill.hidden = false; track.hidden = false;
+  pill.classList.remove("hot"); fill.classList.remove("hot");
+  let left = state.timerSec;
+  pill.textContent = "⏱ " + left;
+  fill.style.transition = "none"; fill.style.width = "100%";
+  void fill.offsetWidth; fill.style.transition = "";
+  timerId = setInterval(()=>{
+    left--;
+    pill.textContent = "⏱ " + Math.max(left,0);
+    fill.style.width = (left/state.timerSec*100) + "%";
+    if(left<=10){ pill.classList.add("hot"); fill.classList.add("hot"); }
+    if(left<=0){
+      stopTimer();
+      timeUp();
+    }
+  }, 1000);
+}
+function timeUp(){
+  if(state.phase!=="question") return;
+  if(state.mode==="turn"){
+    revealTurn(null);
+    $("verdict-line").textContent = "⏱ Время вышло — без очков";
+    $("verdict-line").className = "verdict-line neutral";
+  }else{
+    revealHost();
+  }
+}
+
+/* ================= вопрос ================= */
+function currentItem(){ return state.run[state.idx]; }
+function roundOf(item){ return ROUNDS[item.r-1]; }
+
+function renderQuestion(){
+  const item = currentItem();
+  const round = roundOf(item);
+  state.phase = "question";
+
+  $("round-label").textContent = `Раунд ${item.r} · ${round.name} · цена ${round.value}`;
+  $("q-counter").textContent = `Вопрос ${state.idx+1} / ${state.run.length}`;
+  $("q-topic").textContent = item.t;
+  $("q-text").textContent = item.q;
+  $("explain").hidden = true;
+  $("btn-next").hidden = true;
+  $("verdict-line").textContent = "";
+  $("verdict-line").className = "verdict-line";
+  $("host-answer").hidden = true;
+  $("award").hidden = true;
+
+  renderScoreboard();
+
+  const banner = $("turn-banner");
+  if(state.mode==="turn"){
+    const ti = state.turn % state.teams.length;
+    const team = state.teams[ti];
+    banner.hidden = false;
+    banner.querySelector(".swatch").style.background = team.color;
+    $("turn-text").innerHTML = `Отвечает: <span style="color:${team.color}">${esc(team.name)}</span>`;
+    $("host-controls").hidden = true;
+    const box = $("answers");
+    box.hidden = false;
+    box.innerHTML = "";
+    item.opts.forEach((opt,i)=>{
+      const b = document.createElement("button");
+      b.className = "answer";
+      b.innerHTML = `<span class="letter">${LETTERS[i]}</span><span>${esc(opt.t)}</span><span class="mark"></span>`;
+      b.addEventListener("click", ()=>answerTurn(i));
+      box.appendChild(b);
+    });
+  }else{
+    banner.hidden = true;
+    $("answers").hidden = true;
+    $("host-controls").hidden = false;
+  }
+
+  const card = $("question-card");
+  card.style.animation = "none"; void card.offsetWidth; card.style.animation = "";
+  startTimer();
+}
+
+/* ---- режим «по очереди» ---- */
+function answerTurn(i){
+  if(state.phase!=="question") return;
+  stopTimer();
+  revealTurn(i);
+}
+function revealTurn(chosen){
+  state.phase = "revealed";
+  const item = currentItem();
+  const round = roundOf(item);
+  const ti = state.turn % state.teams.length;
+  const correctIdx = item.opts.findIndex(o=>o.ok);
+  const buttons = Array.from($("answers").children);
+  buttons.forEach((b,j)=>{
+    b.disabled = true;
+    if(j===correctIdx){ b.classList.add("correct"); b.querySelector(".mark").textContent = "✓"; }
+    else if(j===chosen){ b.classList.add("wrong"); b.querySelector(".mark").textContent = "✕"; }
+    else b.classList.add("dim");
+  });
+  if(chosen!==null){
+    if(item.opts[chosen].ok){
+      state.teams[ti].score += round.value;
+      $("verdict-line").textContent = `Верно! +${round.value} команде «${state.teams[ti].name}»`;
+      $("verdict-line").classList.add("ok");
+      renderScoreboard(); flashChip(ti);
+    }else{
+      $("verdict-line").textContent = "Увы, неверно — без очков";
+      $("verdict-line").classList.add("no");
+    }
+  }
+  $("explain").innerHTML = `<b>Пояснение.</b> ${esc(item.e)}`;
+  $("explain").hidden = false;
+  $("btn-next").textContent = (state.idx === state.run.length-1) ? "Итоги игры 🏆" : "Далее →";
+  $("btn-next").hidden = false;
+}
+
+/* ---- режим «ведущий» ---- */
+$("btn-reveal").addEventListener("click", ()=>{ if(state.phase==="question"){ stopTimer(); revealHost(); } });
+function revealHost(){
+  state.phase = "revealed";
+  const item = currentItem();
+  const round = roundOf(item);
+  $("host-controls").hidden = true;
+  $("host-answer").innerHTML = `<b>Ответ:</b> ${esc(item.opts.find(o=>o.ok).t)}`;
+  $("host-answer").hidden = false;
+  $("explain").innerHTML = `<b>Пояснение.</b> ${esc(item.e)}`;
+  $("explain").hidden = false;
+  $("verdict-line").textContent = `Цена вопроса: ${round.value} очков`;
+  $("verdict-line").className = "verdict-line neutral";
+
+  const grid = $("award-grid");
+  grid.innerHTML = "";
+  state.teams.forEach((t,i)=>{
+    const b = document.createElement("button");
+    b.className = "award-btn";
+    b.style.borderColor = t.color;
+    b.style.color = t.color;
+    b.textContent = `+${round.value} · ${t.name}`;
+    b.addEventListener("click", ()=>award(i));
+    grid.appendChild(b);
+  });
+  const none = document.createElement("button");
+  none.className = "award-none";
+  none.textContent = "Никто не ответил →";
+  none.addEventListener("click", ()=>nextQuestion());
+  grid.appendChild(none);
+  $("award").hidden = false;
+}
+function award(i){
+  if(state.phase!=="revealed") return;
+  state.phase = "awarded";
+  const round = roundOf(currentItem());
+  state.teams[i].score += round.value;
+  renderScoreboard(); flashChip(i);
+  $("verdict-line").textContent = `+${round.value} команде «${state.teams[i].name}»!`;
+  $("verdict-line").className = "verdict-line ok";
+  setTimeout(nextQuestion, 900);
+}
+
+/* ================= переходы ================= */
+function nextQuestion(){
+  stopTimer();
+  state.turn++;
+  if(state.idx >= state.run.length-1){ showFinal(); return; }
+  const prevRound = currentItem().r;
+  state.idx++;
+  if(currentItem().r !== prevRound){ showBreak(prevRound); return; }
+  renderQuestion();
+}
+$("btn-next").addEventListener("click", nextQuestion);
+
+function sortedTeams(){
+  return state.teams.map((t,i)=>({...t, i})).sort((a,b)=>b.score-a.score);
+}
+function renderStandings(boxId){
+  const box = $(boxId);
+  box.innerHTML = "";
+  sortedTeams().forEach((t,place)=>{
+    const div = document.createElement("div");
+    div.className = "standing" + (place===0 && t.score>0 ? " first":"");
+    div.innerHTML = `<span class="place">${place+1}</span>
+      <span class="swatch" style="background:${t.color}"></span>
+      <span class="sname">${esc(t.name)}</span>
+      <span class="sscore" style="color:${t.color}">${t.score}</span>`;
+    box.appendChild(div);
+  });
+}
+
+function showBreak(finishedRound){
+  $("break-kicker").textContent = `Раунд ${finishedRound} · ${ROUNDS[finishedRound-1].name} — завершён`;
+  const next = ROUNDS[finishedRound];
+  $("break-sub").textContent = `Впереди «${next.name}»: цена вопроса — ${next.value} очков. Ошибаться всё дороже!`;
+  $("btn-next-round").textContent = `Начать раунд ${finishedRound+1} →`;
+  renderStandings("break-standings");
+  showScreen("break");
+}
+$("btn-next-round").addEventListener("click", ()=>{ showScreen("game"); renderQuestion(); });
+
+/* ================= финал ================= */
+function showFinal(){
+  const sorted = sortedTeams();
+  const top = sorted[0].score;
+  const winners = sorted.filter(t=>t.score===top && top>0);
+  if(winners.length>1){
+    $("final-title").textContent = "Ничья! 🤝";
+    $("final-sub").textContent = `Команды ${winners.map(w=>"«"+w.name+"»").join(" и ")} набрали по ${top} очков. Устройте дуэль на звание чемпиона!`;
+  }else if(top===0){
+    $("final-title").textContent = "Очки не набраны 😅";
+    $("final-sub").textContent = "Бывает! Разберите пояснения и берите реванш.";
+  }else{
+    $("final-title").textContent = `Побеждает «${winners[0].name}»! 🎉`;
+    $("final-sub").textContent = `${top} очков за три раунда. Аплодисменты чемпионам!`;
+    confetti();
+  }
+
+  /* пьедестал: топ-3 (или меньше) */
+  const podium = $("podium");
+  podium.innerHTML = "";
+  const top3 = sorted.slice(0, Math.min(3, sorted.length));
+  const order = top3.length===3 ? [top3[1], top3[0], top3[2]] : (top3.length===2 ? [top3[1], top3[0]] : [top3[0]]);
+  const heights = {0:150, 1:105, 2:75};
+  order.forEach(t=>{
+    const place = sorted.indexOf(t);
+    const col = document.createElement("div");
+    col.className = "col";
+    col.innerHTML = `<span class="pname" style="color:${t.color}">${esc(t.name)}</span>
+      <span class="pscore">${t.score}</span>
+      <div class="block" style="background:${t.color};height:${heights[place]||70}px">${place+1}</div>`;
+    podium.appendChild(col);
+  });
+  renderStandings("final-standings");
+  showScreen("final");
+}
+function confetti(){
+  const box = document.createElement("div");
+  box.className = "confetti-box";
+  const colors = [...TEAM_COLORS, "#e3bd45", "#f6eed9"];
+  for(let i=0;i<50;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100 + "vw";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDuration = (2.2 + Math.random()*2.5) + "s";
+    c.style.animationDelay = (Math.random()*1.2) + "s";
+    c.style.transform = `rotate(${Math.random()*360}deg)`;
+    box.appendChild(c);
+  }
+  document.body.appendChild(box);
+  setTimeout(()=>box.remove(), 6000);
+}
+$("btn-rematch").addEventListener("click", ()=>{
+  state.teams.forEach(t=>t.score=0);
+  state.run = buildRun();
+  state.idx = 0; state.turn = 0;
+  showScreen("game");
+  renderQuestion();
+});
+$("btn-new").addEventListener("click", ()=>showScreen("setup"));
+$("btn-exit").addEventListener("click", ()=>{
+  if(confirm("Завершить игру и вернуться к настройкам? Счёт не сохранится.")){
+    stopTimer();
+    showScreen("setup");
+  }
+});
+
+/* ================= клавиатура ================= */
+document.addEventListener("keydown", e=>{
+  if(e.target.tagName==="INPUT") return;
+  if($("screen-game").hidden) return;
+  if(state.mode==="turn" && state.phase==="question" && e.key>="1" && e.key<="4"){
+    const i = Number(e.key)-1;
+    if(i < currentItem().opts.length) answerTurn(i);
+  }else if(e.key==="Enter" || e.key===" "){
+    if(state.mode==="host" && state.phase==="question"){ e.preventDefault(); stopTimer(); revealHost(); }
+    else if(!$("btn-next").hidden){ e.preventDefault(); nextQuestion(); }
+  }
+});
+</script>
+</body>
+</html>
